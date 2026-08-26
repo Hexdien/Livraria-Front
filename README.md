@@ -7,11 +7,6 @@ Spring Boot em `evolution-track/Java/aula senai/projetin`.
 
 **1. Suba a API** (porta 8080):
 
-```bash
-cd "evolution-track/Java/aula senai/projetin"
-./mvnw spring-boot:run
-```
-
 **2. Sirva o front** em qualquer servidor estático:
 
 ```bash
