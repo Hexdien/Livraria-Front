@@ -1,0 +1,425 @@
+/* ============================================================
+   Acervo — catálogo de livros
+   Cada registro é uma lombada: encadernação colorida,
+   título gravado em dourado, miolo de páginas na borda.
+   ============================================================ */
+
+:root {
+  /* superfície */
+  --paper:        #E4E6E3;
+  --paper-sunk:   #D6DAD6;
+  --paper-line:   #C3C8C3;
+  --ink:          #1B1F1D;
+  --ink-soft:     #5D645F;
+
+  /* placa gravada: fundo escuro que NÃO inverte com o tema,
+     para o texto dourado manter contraste sempre */
+  --stamp:        #14171A;
+  --stamp-hover:  #05070A;
+
+  /* encadernação */
+  --gold:         #C9A45C;
+  --gold-bright:  #EBD9AE;
+  --cream:        #F2EBDD;
+
+  /* buckram — cores de encadernação de biblioteca */
+  --bind-1: #7B2B33;
+  --bind-2: #2C5545;
+  --bind-3: #22355E;
+  --bind-4: #4E3357;
+  --bind-5: #175E63;
+  --bind-6: #8C5F1C;
+  --bind-7: #3A4550;
+
+  --shell: min(920px, 100% - 2.5rem);
+  --ease: cubic-bezier(.2, .7, .3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:      #17191A;
+    --paper-sunk: #101112;
+    --paper-line: #2B2F30;
+    --ink:        #E8E9E5;
+    --ink-soft:   #9AA09B;
+    --stamp:      #23272A;
+    --stamp-hover:#31373A;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+::selection { background: var(--gold); color: #1B1F1D; }
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------- cabeçalho ---------- */
+
+.masthead {
+  width: var(--shell);
+  margin: 0 auto;
+  padding: 3.5rem 0 2rem;
+  text-align: center;
+}
+
+.masthead__rule {
+  height: 3px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 2.25rem;
+  opacity: .75;
+}
+
+.masthead__mark {
+  margin: 0;
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 9vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: .22em;
+  text-indent: .22em;
+  text-transform: uppercase;
+}
+
+.masthead__sub {
+  margin: .9rem 0 0;
+  font-size: .8rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.masthead__count {
+  margin: 1.6rem 0 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: .75rem;
+  letter-spacing: .1em;
+  color: var(--ink-soft);
+}
+
+/* ---------- mesa de trabalho ---------- */
+
+.page {
+  width: var(--shell);
+  margin: 0 auto;
+  padding-bottom: 4rem;
+}
+
+.desk {
+  display: grid;
+  gap: 1.75rem;
+  padding: 1.75rem;
+  background: var(--paper-sunk);
+  border: 1px solid var(--paper-line);
+  margin-bottom: 2.5rem;
+}
+
+.entry__label,
+.filter__label {
+  display: block;
+  margin-bottom: .55rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: .7rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.entry__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.entry__input,
+.filter__input {
+  flex: 1 1 16rem;
+  min-width: 0;
+  padding: .85rem 1rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--paper-line);
+  border-radius: 0;
+  transition: border-color .18s var(--ease);
+}
+
+.entry__input::placeholder,
+.filter__input::placeholder { color: var(--ink-soft); opacity: .7; }
+
+.entry__input:focus,
+.filter__input:focus { border-color: var(--ink); }
+
+.filter__input { width: 100%; }
+
+/* ---------- botões ---------- */
+
+.btn {
+  font: inherit;
+  font-weight: 500;
+  padding: .85rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background .18s var(--ease), color .18s var(--ease), opacity .18s var(--ease);
+}
+
+.btn--primary {
+  background: var(--stamp);
+  color: var(--gold-bright);
+  border-color: rgba(201, 164, 92, .35);
+  letter-spacing: .04em;
+}
+.btn--primary:hover { background: var(--stamp-hover); border-color: var(--gold); }
+.btn--primary:disabled { opacity: .45; cursor: progress; }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: currentColor;
+  padding: .5rem 1rem;
+  font-size: .85rem;
+}
+.btn--ghost:hover { background: var(--ink); color: var(--paper); }
+
+/* ---------- aviso de conexão ---------- */
+
+.alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 2rem;
+  background: var(--bind-1);
+  color: var(--cream);
+}
+.alert[hidden] { display: none; }
+.alert__text { margin: 0; font-size: .9rem; }
+.alert .btn--ghost { color: var(--cream); }
+.alert .btn--ghost:hover { background: var(--cream); color: var(--bind-1); }
+
+/* ============================================================
+   A ESTANTE — o elemento assinatura
+   ============================================================ */
+
+.shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.spine {
+  --bind: var(--bind-3);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: var(--thickness, 66px);
+  padding: .75rem 1.35rem .75rem 1.5rem;
+  background: var(--bind);
+  color: var(--cream);
+  /* filete duplo dourado, como gravação em encadernação */
+  box-shadow:
+    inset 0 4px 0 -3px var(--gold),
+    inset 0 -4px 0 -3px var(--gold),
+    0 1px 2px rgba(0, 0, 0, .25);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+
+/* miolo de páginas na borda direita */
+.spine::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 11px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      var(--cream) 0 1px,
+      #CFC7B6 1px 3px
+    );
+  opacity: .9;
+}
+
+.spine:hover,
+.spine:focus-within {
+  transform: translateX(-10px);
+  box-shadow:
+    inset 0 4px 0 -3px var(--gold-bright),
+    inset 0 -4px 0 -3px var(--gold-bright),
+    14px 3px 18px -8px rgba(0, 0, 0, .45);
+}
+
+.spine__call {
+  flex: none;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  color: var(--gold);
+}
+
+.spine__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  letter-spacing: .05em;
+  color: var(--gold-bright);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .35);
+  overflow-wrap: anywhere;
+}
+
+.spine__actions {
+  flex: none;
+  display: flex;
+  gap: .35rem;
+  margin-right: 11px; /* não passar por cima do miolo */
+}
+
+.act {
+  font: inherit;
+  font-size: .78rem;
+  letter-spacing: .02em;
+  padding: .4rem .75rem;
+  color: var(--cream);
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(242, 235, 221, .3);
+  border-radius: 0;
+  cursor: pointer;
+  transition: background .16s var(--ease), color .16s var(--ease);
+}
+.act:hover { background: var(--cream); color: var(--bind); }
+.act--danger:hover { background: #F2D3D3; color: #7B2B33; }
+
+/* botões só aparecem quando o livro é puxado da estante */
+@media (hover: hover) and (min-width: 700px) {
+  .spine__actions { opacity: 0; transition: opacity .2s var(--ease); }
+  .spine:hover .spine__actions,
+  .spine:focus-within .spine__actions { opacity: 1; }
+}
+
+/* --- edição no lugar --- */
+
+.spine__edit {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  color: var(--gold-bright);
+  background: rgba(0, 0, 0, .28);
+  border: 0;
+  border-bottom: 1px solid var(--gold);
+  padding: .3rem .5rem;
+}
+.spine__edit:focus { outline: none; border-bottom-color: var(--gold-bright); }
+
+/* --- confirmação de remoção --- */
+
+.spine.is-confirming { background: color-mix(in srgb, var(--bind) 60%, #000); }
+
+.spine__ask {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: .9rem;
+  color: var(--cream);
+}
+
+/* entrada em cascata */
+@keyframes shelve {
+  from { opacity: 0; transform: translateX(-28px); }
+  to   { opacity: 1; transform: none; }
+}
+.spine--new { animation: shelve .45s var(--ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+  .spine:hover, .spine:focus-within { transform: none; }
+}
+
+/* ---------- estados ---------- */
+
+.state {
+  margin: 0;
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: .95rem;
+  border: 1px dashed var(--paper-line);
+}
+
+/* ---------- rodapé ---------- */
+
+.colophon {
+  width: var(--shell);
+  margin: 0 auto;
+  padding: 1.5rem 0 3rem;
+  border-top: 1px solid var(--paper-line);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: .7rem;
+  letter-spacing: .06em;
+  color: var(--ink-soft);
+  text-align: center;
+}
+.colophon code { font: inherit; }
+
+/* ---------- toast ---------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translate(-50%, 200%);
+  padding: .8rem 1.4rem;
+  background: var(--stamp);
+  color: var(--gold-bright);
+  border: 1px solid rgba(201, 164, 92, .35);
+  font-size: .85rem;
+  letter-spacing: .03em;
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, .6);
+  transition: transform .3s var(--ease);
+  z-index: 10;
+}
+.toast.is-visible { transform: translate(-50%, 0); }
+
+/* ---------- telas estreitas ---------- */
+
+@media (max-width: 640px) {
+  :root { --shell: calc(100% - 1.75rem); }
+  .masthead { padding-top: 2.5rem; }
+  .desk { padding: 1.25rem; }
+  .spine {
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    padding-right: 1.75rem;
+  }
+  .spine__title, .spine__edit { flex-basis: 100%; }
+  .spine__actions { margin-right: 0; }
+  .btn--primary { flex: 1 1 100%; }
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acervo — Catálogo de livros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead__rule"></div>
+  <h1 class="masthead__mark">Acervo</h1>
+  <p class="masthead__sub">Catálogo da livraria</p>
+  <p class="masthead__count"><span id="contador">—</span></p>
+</header>
+
+<main class="page">
+
+  <section class="desk" aria-label="Adicionar e buscar">
+    <form class="entry" id="form-novo" autocomplete="off">
+      <label class="entry__label" for="campo-nome">Novo título</label>
+      <div class="entry__row">
+        <input class="entry__input" id="campo-nome" name="nome" type="text"
+               placeholder="Ex.: Grande Sertão: Veredas" maxlength="120" required>
+        <button class="btn btn--primary" type="submit">Adicionar à estante</button>
+      </div>
+    </form>
+
+    <div class="filter">
+      <label class="filter__label" for="campo-busca">Buscar na estante</label>
+      <input class="filter__input" id="campo-busca" type="search" placeholder="Digite parte do título">
+    </div>
+  </section>
+
+  <div class="alert" id="alerta" role="alert" hidden>
+    <p class="alert__text" id="alerta-texto"></p>
+    <button class="btn btn--ghost" id="alerta-retry" type="button">Tentar de novo</button>
+  </div>
+
+  <section class="shelf" id="estante" aria-live="polite" aria-busy="true"></section>
+
+  <p class="state" id="estado-vazio" hidden>
+    A estante está vazia. Adicione o primeiro título acima.
+  </p>
+  <p class="state" id="estado-busca" hidden>
+    Nenhum título corresponde à busca.
+  </p>
+
+</main>
+
+<footer class="colophon">
+  <span>Spring Boot · <code id="endpoint"></code></span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
